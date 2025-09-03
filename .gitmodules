@@ -1,0 +1,3 @@
+[submodule "vendor/mvs-texturing"]
+	path = vendor/mvs-texturing
+	url = https://github.com/nmoehrle/mvs-texturing.git
