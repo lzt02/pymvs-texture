@@ -1,0 +1,51 @@
+[build-system]
+requires = [
+    "scikit-build-core>=0.5.0",
+    "cmake>=3.15",
+    "pybind11>=2.11.1",
+    "setuptools>=61.0",
+    "wheel>=0.38.0"
+]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "pytexrecon"
+version = "0.1.0"
+description = "Python bindings for mvs-texturing (multi-view stereo texturing)"
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C++",
+    "License :: OSI Approved :: BSD License",
+    "Topic :: Scientific/Engineering :: Computer Vision",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: macOS"
+]
+dependencies = ["numpy>=1.21.0"]
+
+[tool.scikit-build]
+cmake.source_dir = "."
+install.targets = [
+    { name = "pytexrecon_core", destination = "pytexrecon" }
+]
+cmake.define = {
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_CXX_STANDARD": "17",
+    "pybind11_DIR": "${pybind11_ROOT}/share/cmake/pybind11"
+}
+
+[tool.cibuildwheel]
+build = "cp38-* cp39-* cp310-* cp311-*"
+manylinux-x86_64-image = "manylinux2014"
+macosx-image = "macosx-11.0"
+before-all = """
+apt-get update && apt-get install -y \
+    libpng-dev libjpeg-dev libtiff-dev libtbb-dev \
+    build-essential git || true
+"""
+test-command = "python -c 'import pytexrecon; print(\"pytexrecon imported successfully\")'"
